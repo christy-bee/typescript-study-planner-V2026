@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+ <meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1">
+ <title>BEE Study Planner</title>
+ <link rel="stylesheet" href="style.css">
+</head>
+<body>
+ <h1>BEE Study Planner</h1>
+
+ <section>
+  <h2>Activiteit toevoegen of wijzigen</h2>
+  <form id="formulier" novalidate>
+   <input type="hidden" id="bewerk-id">
+   <label for="titel">Titel</label>
+   <input id="titel">
+   <label for="categorie">Categorie</label>
+   <input id="categorie" placeholder="bijv. web, programmeren, testen">
+   <label for="duur">Duur (minuten)</label>
+   <input id="duur" inputmode="numeric">
+   <label for="prioriteit">Prioriteit</label>
+   <select id="prioriteit">
+    <option value="laag">laag</option>
+    <option value="normaal" selected>normaal</option>
+    <option value="hoog">hoog</option>
+   </select>
+   <label for="status">Status</label>
+   <select id="status">
+    <option value="gepland" selected>gepland</option>
+    <option value="bezig">bezig</option>
+    <option value="afgerond">afgerond</option>
+   </select>
+   <label for="notitie">Notitie (optioneel)</label>
+   <input id="notitie">
+   <div class="knoppen">
+    <button type="submit" id="opslaan">Toevoegen</button>
+    <button type="button" id="annuleer" hidden>Annuleren</button>
+   </div>
+  </form>
+  <p id="melding" role="status"></p>
+ </section>
+
+ <section>
+  <h2>Zoeken op ID</h2>
+  <label for="zoek-id">ID</label>
+  <input id="zoek-id" inputmode="numeric">
+  <button type="button" id="zoek-knop">Zoek</button>
+  <p id="zoek-resultaat" role="status"></p>
+ </section>
+
+ <section>
+  <h2>Overzicht</h2>
+  <p id="overzicht"></p>
+  <div class="filters">
+   <label for="filter-status">Status</label>
+   <select id="filter-status">
+    <option value="">alle</option>
+    <option value="gepland">gepland</option>
+    <option value="bezig">bezig</option>
+    <option value="afgerond">afgerond</option>
+   </select>
+   <label for="filter-categorie">Categorie</label>
+   <input id="filter-categorie">
+   <label for="sorteer">Sorteren</label>
+   <select id="sorteer">
+    <option value="">geen</option>
+    <option value="duur">duur (kort eerst)</option>
+    <option value="prioriteit">prioriteit (hoog eerst)</option>
+   </select>
+  </div>
+  <table>
+   <thead>
+    <tr><th>ID</th><th>Titel</th><th>Categorie</th><th>Duur</th><th>Prioriteit</th><th>Status</th><th>Notitie</th><th></th></tr>
+   </thead>
+   <tbody id="lijst"></tbody>
+  </table>
+ </section>
+
+ <script type="module" src="../dist/main.js"></script>
+</body>
+</html>
